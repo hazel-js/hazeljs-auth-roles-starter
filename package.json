@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@hazeljs/auth": "0.2.0-beta.59",
+    "@hazeljs/casl": "file:../hazeljs/packages/casl",
     "@hazeljs/config": "0.2.0-beta.59",
     "@hazeljs/core": "0.2.0-beta.59",
     "@hazeljs/oauth": "0.2.0-beta.59",

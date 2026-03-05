@@ -2,6 +2,7 @@ import { HazelModule } from '@hazeljs/core';
 import { ConfigModule } from '@hazeljs/config';
 import { TypeOrmModule } from '@hazeljs/typeorm';
 import { OAuthModule } from '@hazeljs/oauth';
+import { CaslModule } from '@hazeljs/casl';
 import { Organization } from './organizations/organization.entity';
 import { User } from './users/user.entity';
 import { Task } from './tasks/task.entity';
@@ -9,6 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { TasksModule } from './tasks/tasks.module';
 import { MembersModule } from './members/members.module';
 import { OAuthCallbackHandlerService } from './auth/oauth-callback.handler';
+import { AppAbilityFactory } from './casl/app-ability.factory';
 
 @HazelModule({
   imports: [
@@ -23,6 +25,10 @@ import { OAuthCallbackHandlerService } from './auth/oauth-callback.handler';
     }),
 
     AuthModule,
+
+    // Attribute-level (record-level) authorization — powers ownership checks in TasksService.
+    // CaslModule.forRoot() registers AppAbilityFactory + CaslService in the singleton container.
+    CaslModule.forRoot({ abilityFactory: AppAbilityFactory }),
 
     // Social login — OAuthController mounts GET /auth/:provider + /auth/:provider/callback.
     // OAuthCallbackHandlerService issues a HazelJS JWT after the provider handshake,
