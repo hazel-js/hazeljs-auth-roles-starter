@@ -1,0 +1,29 @@
+{
+  "name": "hazeljs-auth-roles-starter",
+  "version": "0.1.0",
+  "description": "Multi-tenant task management API — demonstrates JWT auth, role hierarchy, and tenant isolation with @hazeljs/auth and @hazeljs/typeorm",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "ts-node src/main.ts",
+    "lint": "eslint \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix"
+  },
+  "dependencies": {
+    "@hazeljs/auth": "0.2.0-beta.59",
+    "@hazeljs/config": "0.2.0-beta.59",
+    "@hazeljs/core": "0.2.0-beta.59",
+    "@hazeljs/oauth": "0.2.0-beta.59",
+    "@hazeljs/typeorm": "0.2.0-beta.59",
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.11.3",
+    "typeorm": "^0.3.20"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.17.50",
+    "@types/pg": "^8.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
